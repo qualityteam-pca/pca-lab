@@ -114,6 +114,7 @@ aside img{border:3px solid var(--gold)}
 .fss{width:auto!important;font-weight:700;font-size:15px;padding:8px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f1c3a}.fsb2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.fsg1{display:grid;gap:12px}@media(max-width:1100px){.fsb2{grid-template-columns:1fr}}
 .pr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:500px){.pr2{grid-template-columns:1fr}}
 .fsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.fsc{background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 4px 12px #0f1c3a14;min-width:0}.fsc h3{font-size:12px}.fsc table{font-size:11px}
+.cch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px;margin-top:14px;align-items:start}.cch .box{margin:0}.cch .full{grid-column:1/-1}.cch .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;flex-wrap:wrap}.cch .ch h3{margin:0}.cch .ca{display:flex;gap:4px}.cch .ca .btn{padding:3px 9px;font-size:12px}.ccl{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:6px}.ccm{position:fixed;inset:0;background:rgba(15,28,58,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}.ccm>div{background:#fff;border-radius:14px;width:min(980px,100%);max-height:92vh;overflow:auto;padding:18px}.ccf{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;margin-top:6px}
 </style></head><body>
 <div id="intro"><div class="gr" id="ig" dir="auto"></div><div class="fin" id="ifin"><img id="ilogo" alt=""><h1>LABORATORY MANAGEMENT SYSTEM</h1><p>PCA · Quality &amp; Compliance</p></div><button class="sk" id="isk" type="button">Lewati ›</button></div><script>try{if(sessionStorage.getItem('pca_intro'))document.getElementById('intro').remove()}catch(e){}</script>
 <aside id="nav"></aside>
@@ -219,7 +220,7 @@ const RX=[
 [/Memeriksa data yang sudah ada\.\.\./g,'Checking existing data...'],[/Mengupdate (\d+) \/ (\d+)\.\.\./g,'Updating $1 / $2...'],[/Menambah baris baru (\d+) \/ (\d+)\.\.\./g,'Adding new rows $1 / $2...'],[/Mengimpor (\d+) \/ (\d+)\.\.\./g,'Importing $1 / $2...'],[/Menghapus (\d+) \/ (\d+)\.\.\./g,'Deleting $1 / $2...'],
 [/Baris baru ke-(\d+)/g,'New row #$1'],[/Baris data ke-(\d+)/g,'Data row #$1'],[/Update ID (\d+): tidak ada baris yang berubah \(kemungkinan tidak punya izin update\)/g,'Update ID $1: no rows changed (you may not have update permission)'],
 [/Tidak ada baris yang cocok\. Gunakan header dari Template Excel\./g,'No matching rows. Use the headers from the Excel Template.'],
-[/(\d+) baris dilewati karena kode Line No\. tidak sesuai modul/g,'$1 rows skipped because the Line No. code does not match the module'],[/Stockfitting hanya menerima line Stock-\.\.\./g,'Stockfitting only accepts Stock-... lines'],[/Bonding tidak menerima line Stock-\.\.\./g,'Bonding does not accept Stock-... lines'],
+[/(\d+) baris dilewati karena kode Line No\. tidak sesuai modul/g,'$1 rows skipped because the Line No. code does not match the module'],[/Stockfitting hanya menerima line SF5-\.\.\./g,'Stockfitting only accepts SF5-... lines'],[/Bonding tidak menerima line SF5-\.\.\./g,'Bonding does not accept SF5-... lines'],
 [/Semua (\d+) baris sudah ada di sistem, tidak ada yang diimpor\./g,'All $1 rows already exist in the system; nothing was imported.'],
 [/Hasil per procedure diperbarui pada (\d+) baris( yang sudah ada)?\./g,'Per-procedure results updated on $1$2 rows.'],
 [/Berhasil: (\d+) dari (\d+) baris baru\./g,'Succeeded: $1 of $2 new rows.'],[/(\d+) baris sama dilewati\./g,'$1 identical rows skipped.'],[/\((\d+) baris yang sama sudah ada dan dilewati\)/g,'($1 identical rows already exist and were skipped)'],
@@ -313,12 +314,12 @@ try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>
 const sb=supabase.createClient('https://bdjmcfvjwtsnomufypdv.supabase.co','sb_publishable_uctUGRHP5ol0Shs9DsGtAg_w5J0Me_L',(()=>{try{sessionStorage.setItem('_t','1');sessionStorage.removeItem('_t');return{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true}}}catch(e){return{auth:{persistSession:false}}}})());
 let ses=null,view='dmat',K='mat',tab='mat',ROWS=[],SC='Eksternal',INT=false;
 const iso=d=>d.toISOString().slice(0,10),DS={d1:new Date().getFullYear()+'-01-01',d2:iso(new Date()),l:'',a:'',m:''};
-const $=s=>document.querySelector(s),A=h=>{$('#main').innerHTML=h;if(!ses)$('#main').querySelectorAll('[onclick^="DRL("],[onclick^="dd("]').forEach(e=>{e.setAttribute('onclick','LGN()');e.style.cursor='pointer'});requestAnimationFrame(fitDash);setTimeout(fitDash,350)};
+const $=s=>document.querySelector(s),A=h=>{$('#main').innerHTML=h;if(!ses)$('#main').querySelectorAll('[onclick^="DRL("],[onclick^="dd("]').forEach(e=>{e.setAttribute('onclick','LGN()');e.style.cursor='pointer'});requestAnimationFrame(fitDash);setTimeout(fitDash,350);if(typeof CCQ==='function')CCQ()};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tag=r=>`<span class="t ${r==='Pass'||r==='Active'?'p':/progress/i.test(r)?'wp':'f'}">${esc(r)}</span>`,TG=['Pass','Fail','On Progress','Eliminated','Active','Deactive','Inactive'],jf=o=>o,
 jw=f=>{};
 const autoSC=o=>{const n=v=>(v===''||v==null||isNaN(+v))?null:+v,uk=[o.tiger_uk_r,o.tiger_uk_l,o.brannock_r,o.brannock_l].map(n).find(v=>v!=null),g=/^(woman|female)$/i.test(o.gender||'')?'Woman':/^(man|male)$/i.test(o.gender||'')?'Man':null;o.size_category=uk==null?g:uk<=2?'Children':uk<3.5?'Junior':g};
-const RS=['Pass','Fail','On Progress'],RR=['Over Dry Cement','Poor Pressing','Poor Priming','Other'],LN=[...Array(22).keys()].map(i=>'F5-'+(Math.floor(i/2)+1)+'AB'[i%2]).concat(['F7-1A','F7-1B']),LNS=['Stock-1','Stock-2'];
+const RS=['Pass','Fail','On Progress'],RR=['Over Dry Cement','Poor Pressing','Poor Priming','Other'],LN=[...Array(22).keys()].map(i=>'F5-'+(Math.floor(i/2)+1)+'AB'[i%2]).concat(['F7-1A','F7-1B']),LNS=['SF5-1','SF5-2','SF7-1','SF7-2'];
 const TY=['Synthetic','Accessories','Leather','Textile','Laminating','Printing','CT-05','Polymer','Adhesive','Screen Printing','Rubber Plate','Lace','Thread','EVA','Trial','Label','Sockliner'],SZC=['Woman','Man','Infant','Children','Junior','Kids'];
 const TSO={mat:[],bond:[],stock:[]};
 const T=(n,l,r)=>[n,l,'text',0,r],D=(n,l,r)=>[n,l,'date',0,r],N=(n,l,r)=>[n,l,'number',0,r],S=(n,l,o,r)=>[n,l,'select',o,r];
@@ -339,7 +340,7 @@ let LT=Promise.resolve(),SEL=new Set();
 const lt=()=>LT=Promise.resolve(sb.from('master_testers').select('name,team,status').order('name')).then(r=>{if(r.error)return;Object.values(TSO).forEach(a=>a.length=0);(r.data||[]).filter(x=>!/^(inactive|deactive)$/i.test(x.status||'')).forEach(x=>{const t=x.team||'',add=k=>{if(!TSO[k].includes(x.name))TSO[k].push(x.name)};if(/material/i.test(t))add('mat');if(/bond/i.test(t))add('bond');if(/stock/i.test(t))add('stock')})}).catch(()=>{});
 const IC={flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/>',shoe:'<path d="M3 17v-4l4-1 3-4 3 2 2 1c3 .5 6 1.5 6 4v2H3z"/><path d="M3 17h18M9 10l1.5 2M12 11.5l1.2 1.6"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',hourglass:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',refresh:'<path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/>',box:'<path d="M12 2 3 7v10l9 5 9-5V7l-9-5zM3 7l9 5 9-5M12 12v10"/>',male:'<circle cx="12" cy="5" r="3"/><path d="M8 22v-8l-2-1v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3l-2 1v8"/>',female:'<circle cx="12" cy="5" r="3"/><path d="m12 9-5 9h10l-5-9zM10 18v4M14 18v4"/>',trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',junior:'<circle cx="12" cy="9" r="2.5"/><path d="M9 21v-5l-2-1.5v-2.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2.5L15 16v5"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',layers:'<path d="m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .7 3 2.2 3 5"/>',out:'<path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/>'};
 const ic=(n,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]||''}</svg>`;
-const NAVG=[['DASHBOARD',[['dmat','Material Testing','flask'],['dfgt','FGT','shoe'],['docpt','OCPT & Tester Pool','target'],['dbond','Bonding','link'],['dstock','Stockfitting','layers']]],['INPUT',[['input','Input Data','edit']]],['DATA',[['lmat','Material Testing','flask'],['lfgt','FGT','shoe'],['lbond','Bonding','link'],['lstock','Stockfitting','layers'],['locpt','OCPT','target'],['ltester','Tester Pool','users'],['master','Master Data','db']]]];
+const NAVG=[['DASHBOARD',[['dmat','Material Testing','flask'],['dfgt','FGT','shoe'],['docpt','OCPT & Tester Pool','target'],['dbond','Bonding','link'],['dstock','Stockfitting','layers'],['dcustom','Dashboard Kustom','trend']]],['INPUT',[['input','Input Data','edit']]],['DATA',[['lmat','Material Testing','flask'],['lfgt','FGT','shoe'],['lbond','Bonding','link'],['lstock','Stockfitting','layers'],['locpt','OCPT','target'],['ltester','Tester Pool','users'],['master','Master Data','db']]]];
 const NAVI=[['DASHBOARD INTERNAL',[['dibond','Bonding','link'],['distock','Stockfitting','layers'],['dkal','Kalibrasi','target'],['dperf','Performance','trend']]],['DATA INTERNAL',[['lkal','Kalibrasi','db']]]],SQ=q=>/^(bond|stock)$/.test(K)&&!/^di(bond|stock)$/.test(view)?q.eq('scope',SC):q,VF=m=>INT?m.f:m.f.filter(f=>f[0]!=='scope');
 const AVC=['#1d4ed8','#0891b2','#059669','#d97706','#7c3aed','#db2777','#dc2626','#0f766e'],
 UN=()=>String((ses&&ses.user&&ses.user.email)||'').replace(/@pca-lab\.local$/i,''),
@@ -352,13 +353,186 @@ AVD=()=>{try{localStorage.removeItem('pca_av_'+ses.user.id)}catch(e){}render()},
 AVU=inp=>{const f=inp.files&&inp.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas'),z=160,m=Math.min(im.width,im.height),x=(im.width-m)/2,y=(im.height-m)/2;c.width=c.height=z;c.getContext('2d').drawImage(im,x,y,m,m,0,0,z,z);URL.revokeObjectURL(u);try{localStorage.setItem('pca_av_'+ses.user.id,c.toDataURL('image/jpeg',.85))}catch(e){alert('Foto tidak dapat disimpan di browser ini.')}render()};im.onerror=()=>{URL.revokeObjectURL(u);alert('File gambar tidak valid.')};im.src=u};
 document.addEventListener('click',e=>{const m=$('#avm');if(m&&!m.hidden&&!m.contains(e.target))m.hidden=true});
 const RO=()=>!!ses&&/^adidas\.quality@/i.test((ses.user&&ses.user.email)||''),go=v=>{view=v;SCR=1;render()},lock=()=>A(`<div class="box"><p>Halaman ini hanya untuk akun terdaftar.</p><button class="btn" onclick="go('login')">Login</button></div>`);
+/* ===== DASHBOARD KUSTOM / CHART BUILDER ===== */
+const CCP=['dmat','dfgt','docpt','dbond','dstock','dibond','distock','dcustom'],
+CCN={dcustom:'Dashboard Kustom (halaman sendiri)',dmat:'Material Testing',dfgt:'FGT',docpt:'OCPT & Tester Pool',dbond:'Bonding',dstock:'Stockfitting',dibond:'Bonding – Internal',distock:'Stockfitting – Internal'},
+CCT={bonding_records:'Bonding',stockfitting_records:'Stockfitting',material_tests:'Material Testing',fgt_records:'FGT',ocpt_records:'OCPT'},
+CCAG={count:'Jumlah data',passrate:'Quality Rate (% Pass)',sum:'Total (Sum)',avg:'Rata-rata',min:'Minimum',max:'Maksimum'},
+CCTY={bar:'Batang vertikal',hbar:'Batang horizontal',line:'Garis (tren)',donut:'Donut',kpi:'Kartu angka',table:'Tabel'},
+CCDT={'date:day':'Tanggal (harian)','date:week':'Minggu (ISO)','date:month':'Bulan','date:year':'Tahun'},
+CCLM={line_no:'Line No.',po_no:'PO No.',article_no:'Article No.',model_name:'Model Name',size_no:'Size',fgt_result:'FGT Result',qty_fgt:'QTY FGT',qty_received:'QTY Received',avg_val:'Average',max_val:'Max',min_val:'Min'},
+CCLB=c=>CCDT[c]||CCLM[c]||String(c||'').replace(/_/g,' ').replace(/\b\w/g,m=>m.toUpperCase()),
+CCPAL=[...AVC,'#84cc16','#f97316','#14b8a6','#a855f7'],
+CCED=()=>!!INT&&!RO(),
+CCSUM=a=>/^(sum|avg|min|max)$/.test(a);
+let CCM=null,CCL=[],CCE=null,CCQS=0,CCPS=0;const CCV={};
+const CCNI=m=>{const p=Math.pow(10,Math.floor(Math.log10(m))),f=m/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p},
+CCF=(v,a)=>{v=+v;if(!isFinite(v))return'-';const z=Math.abs(v),s=z>=1e6?(v/1e6).toFixed(1)+'M':z>=1e4?(v/1e3).toFixed(1)+'k':Number.isInteger(v)?String(v):v.toFixed(1);return a==='passrate'?s+'%':s},
+CCSH=(s,n)=>{s=String(s);return s.length>n?s.slice(0,n-1)+'…':s},
+CCND='<small>Belum ada data pada rentang ini</small>';
+async function CCD(c){
+  const rg=c.rng==='all'?['1900-01-01','2999-12-31']:[DS.d1||null,DS.d2||null];
+  const r=await sb.rpc('chart_data',{p_table:c.t,p_x:c.type==='kpi'?'':(c.x||''),p_series:c.type==='kpi'||c.type==='donut'?'':(c.s||''),p_agg:c.agg||'count',p_val:c.val||'',p_d1:rg[0],p_d2:rg[1],p_filters:c.f||[]});
+  if(r.error)throw new Error(r.error.message);return r.data||[];
+}
+function CCPR(c,rows){
+  const ser=!!c.s&&c.type!=='donut'&&c.type!=='kpi',isT=/^date:/.test(c.x||''),tot={},st={},cell={};
+  rows.forEach(r=>{const x=r.x==null||r.x===''?'-':String(r.x),s=ser?(r.s==null||r.s===''?'-':String(r.s)):'',y=+r.y||0;tot[x]=(tot[x]||0)+y;st[s]=(st[s]||0)+y;cell[x+'\u0001'+s]=y});
+  let xs=Object.keys(tot);
+  if(isT)xs.sort();else if(c.sort==='label')xs.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));else xs.sort((a,b)=>tot[b]-tot[a]);
+  const tp=+c.top||0;if(tp>0&&xs.length>tp)xs=isT?xs.slice(-tp):xs.slice(0,tp);
+  const ss=Object.keys(st).sort((a,b)=>st[b]-st[a]).slice(0,8);
+  return{xs,ss,tot,ser,v:(x,s)=>cell[x+'\u0001'+s]};
+}
+function CCGRID(c,L,R,T,ph,mx){let g='';for(let i=0;i<=5;i++){const t=mx*i/5,y=T+ph-t/mx*ph;g+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${CCF(t,c.agg)}</text>`}
+  if(c.agg==='passrate'){const y=T+ph-95/mx*ph;g+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#64748b" stroke-dasharray="4 3"/>`}return g}
+const CCMX=(c,P)=>c.agg==='passrate'?100:CCNI(Math.max(1e-9,...P.xs.flatMap(x=>P.ss.map(s=>P.v(x,s)||0)))),
+CCSVG=(need,W,H,g)=>`<div style="overflow-x:auto"><svg viewBox="0 0 ${need} ${H}" ${need>W?`width="${need}" height="${H}"`:'width="100%"'} role="img" style="display:block">${g}</svg></div>`;
+function CCBAR(c,P,W){
+  const {xs,ss,v}=P,n=xs.length,L=46,Rr=12,T=22,H=300,rot=Math.max(...xs.map(x=>Math.min(x.length,16)))*6.4>(W-L-Rr)/n-6,Bm=rot?78:34,
+  need=Math.max(W,L+Rr+n*Math.max(30,ss.length*14+12)),pw=need-L-Rr,ph=H-T-Bm,gw=pw/n,bw=Math.min(38,gw*.74/ss.length),pr=c.agg==='passrate',mx=CCMX(c,P),Y=t=>T+ph-t/mx*ph,lab=n*ss.length<=16;
+  let g=CCGRID(c,L,need-Rr,T,ph,mx)+`<line x1="${L}" x2="${need-Rr}" y1="${T+ph}" y2="${T+ph}" stroke="#94a3b8"/>`;
+  xs.forEach((x,i)=>{const cx=L+i*gw+gw/2;
+    ss.forEach((s,k)=>{const val=v(x,s);if(val==null)return;const h=Math.max(val/mx*ph,val>0?2:0),bx=cx-ss.length*bw/2+k*bw,col=pr&&ss.length===1?(val>=95?'#1d4ed8':val>=90?'#d97706':'#dc2626'):CCPAL[k%CCPAL.length];
+      g+=`<rect x="${bx}" y="${Y(val)}" width="${Math.max(bw-2,2)}" height="${h}" rx="3" fill="${col}"><title>${esc(x)}${s?' · '+esc(s):''}: ${CCF(val,c.agg)}</title></rect>`;
+      if(lab)g+=`<text x="${bx+(bw-2)/2}" y="${Y(val)-5}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${CCF(val,c.agg)}</text>`});
+    g+=rot?`<text transform="translate(${cx+4} ${T+ph+14}) rotate(-40)" text-anchor="end" font-size="11" fill="#0f172a">${esc(CCSH(x,18))}</text>`:`<text x="${cx}" y="${T+ph+16}" text-anchor="middle" font-size="11" fill="#0f172a">${esc(CCSH(x,16))}</text>`});
+  return CCSVG(need,W,H,g);
+}
+function CCHB(c,P,W){
+  const {xs,ss,v}=P,n=xs.length,lw=Math.min(190,Math.max(...xs.map(x=>Math.min(x.length,26)))*6.6+12),Rr=64,T=8,rh=Math.max(24,ss.length*15+8),H=T+n*rh+6,pw=Math.max(80,W-lw-Rr),mx=CCMX(c,P);let g='';
+  xs.forEach((x,i)=>{const y=T+i*rh,bh=(rh-8)/ss.length;
+    g+=`<text x="${lw-8}" y="${y+rh/2+4}" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">${esc(CCSH(x,26))}</text>`;
+    ss.forEach((s,k)=>{const val=v(x,s);if(val==null)return;const w=Math.max(val/mx*pw,val>0?2:0),by=y+4+k*bh,col=c.agg==='passrate'&&ss.length===1?(val>=95?'#1d4ed8':val>=90?'#d97706':'#dc2626'):CCPAL[k%CCPAL.length];
+      g+=`<rect x="${lw}" y="${by}" width="${w}" height="${Math.max(bh-2,2)}" rx="3" fill="${col}"><title>${esc(x)}${s?' · '+esc(s):''}: ${CCF(val,c.agg)}</title></rect><text x="${lw+w+6}" y="${by+bh/2+3}" font-size="11" font-weight="700" fill="#0f172a">${CCF(val,c.agg)}</text>`})});
+  return CCSVG(W,W,H,g);
+}
+function CCLN(c,P,W){
+  const {xs,ss,v}=P,n=xs.length,L=46,Rr=18,T=20,H=300,rot=n>8||Math.max(...xs.map(x=>x.length))>8,Bm=rot?72:34,need=Math.max(W,L+Rr+n*34),pw=need-L-Rr,ph=H-T-Bm,mx=CCMX(c,P),Y=t=>T+ph-t/mx*ph,PX=i=>n===1?L+pw/2:L+i*pw/(n-1),step=Math.ceil(n/14);
+  let g=CCGRID(c,L,need-Rr,T,ph,mx)+`<line x1="${L}" x2="${need-Rr}" y1="${T+ph}" y2="${T+ph}" stroke="#94a3b8"/>`;
+  xs.forEach((x,i)=>{if(i%step)return;g+=rot?`<text transform="translate(${PX(i)+4} ${T+ph+14}) rotate(-40)" text-anchor="end" font-size="11" fill="#0f172a">${esc(CCSH(x,14))}</text>`:`<text x="${PX(i)}" y="${T+ph+16}" text-anchor="middle" font-size="11" fill="#0f172a">${esc(CCSH(x,12))}</text>`});
+  ss.forEach((s,k)=>{const col=CCPAL[k%CCPAL.length];let d='',pts='',pen=false;
+    xs.forEach((x,i)=>{const val=v(x,s);if(val==null){pen=false;return}d+=(pen?'L':'M')+PX(i)+' '+Y(val)+' ';pen=true;pts+=`<circle cx="${PX(i)}" cy="${Y(val)}" r="3.5" fill="${col}"><title>${esc(x)}${s?' · '+esc(s):''}: ${CCF(val,c.agg)}</title></circle>`;if(n<=12)pts+=`<text x="${PX(i)}" y="${Y(val)-8}" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">${CCF(val,c.agg)}</text>`});
+    g+=`<path d="${d.trim()}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`+pts});
+  return CCSVG(need,W,H,g);
+}
+function CCDN(c,P){
+  const {xs,tot}=P,Tt=xs.reduce((a,x)=>a+Math.max(0,tot[x]),0);if(!(Tt>0))return CCND;
+  const R=90,r=54,cx=100,cy=100,pt=(a,q)=>[cx+q*Math.cos(a),cy+q*Math.sin(a)];let a0=-Math.PI/2,g='',lg='';
+  xs.forEach((x,i)=>{const val=Math.max(0,tot[x]),fr=val/Tt;if(!fr)return;const col=CCPAL[i%CCPAL.length],a1=a0+fr*2*Math.PI;
+    if(fr>.9999)g+=`<path d="M${cx} ${cy-R}A${R} ${R} 0 1 1 ${cx-.01} ${cy-R}L${cx-.01} ${cy-r}A${r} ${r} 0 1 0 ${cx} ${cy-r}Z" fill="${col}"/>`;
+    else{const p0=pt(a0,R),p1=pt(a1,R),q1=pt(a1,r),q0=pt(a0,r),lg2=fr>.5?1:0;g+=`<path d="M${p0}A${R} ${R} 0 ${lg2} 1 ${p1}L${q1}A${r} ${r} 0 ${lg2} 0 ${q0}Z" fill="${col}"><title>${esc(x)}: ${CCF(val,c.agg)} (${(fr*100).toFixed(1)}%)</title></path>`}
+    lg+=`<div style="margin:3px 0"><b style="color:${col}">●</b> ${esc(x)} — <b>${CCF(val,c.agg)}</b> (${(fr*100).toFixed(1)}%)</div>`;a0=a1});
+  return`<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 200 200" width="200" height="200" role="img"><text x="100" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">${CCF(Tt,c.agg)}</text>${g}</svg><div style="flex:1;min-width:170px;font-size:12px">${lg}</div></div>`;
+}
+function CCTB(c,P){
+  const {xs,ss,v,ser}=P,th=ser?ss.map(s=>`<th>${esc(s)}</th>`).join(''):'<th>Nilai</th>';
+  return`<div class="wrap" style="max-height:340px;overflow:auto"><table><tr><th>${esc(CCLB(c.x))}</th>${th}</tr>${xs.slice(0,300).map(x=>`<tr><td>${esc(x)}</td>${ss.map(s=>`<td>${v(x,s)==null?'-':CCF(v(x,s),c.agg)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+}
+function CCKP(c,rows){const r=rows[0]||{};return`<div style="text-align:center;padding:14px 0"><b style="font-size:46px;color:var(--n)">${CCF(r.y,c.agg)}</b><small style="display:block;color:#64748b;margin-top:4px">${esc(CCAG[c.agg]||'')}${CCSUM(c.agg)?' · '+esc(CCLB(c.val)):''} · dari ${r.n||0} data</small></div>`}
+function CCR(c,rows){
+  if(!rows||!rows.length)return CCND;
+  if(c.type==='kpi')return CCKP(c,rows);
+  const P=CCPR(c,rows),W=c.w==='full'?1000:560,fn={bar:CCBAR,hbar:CCHB,line:CCLN,donut:CCDN,table:CCTB}[c.type]||CCBAR,h=fn(c,P,W),
+  lg=P.ser&&P.ss.length&&!/^(table|donut)$/.test(c.type)?`<div class="ccl">${P.ss.map((s,k)=>`<span><b style="color:${CCPAL[k%CCPAL.length]}">●</b> ${esc(s)}</span>`).join('')}</div>`:'',
+  fl=(c.f||[]).filter(f=>f.c&&f.v!=='').map(f=>CCLB(f.c)+' = '+f.v).join(', ');
+  return h+lg+`<small class="qhnote">${c.x?'Sumbu X: '+esc(CCLB(c.x))+(c.s&&c.type!=='donut'?' · Warna: '+esc(CCLB(c.s)):'')+' · ':''}Nilai: ${esc(CCAG[c.agg]||'')}${CCSUM(c.agg)?' ('+esc(CCLB(c.val))+')':''}${c.rng==='all'?' · semua data':' · mengikuti Date Range dashboard'}${fl?' · Filter: '+esc(fl):''}</small>`;
+}
+async function CCQ(){
+  if(!CCP.includes(view)||(/^di/.test(view)&&!INT))return;
+  const m=$('#main');if(!m)return;const old=$('#cch');if(old)old.remove();
+  m.insertAdjacentHTML('beforeend','<div class="cch" id="cch"></div>');
+  const host=$('#cch'),seq=++CCQS,pg=view,r=await sb.from('custom_charts').select('*').eq('page',pg).order('sort').order('created_at');
+  if(seq!==CCQS||$('#cch')!==host)return;
+  const ed=CCED(),bar=ed?`<div class="full" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" onclick="CCOPEN()">+ Tambah Grafik</button><small style="color:#64748b">Grafik buatan sendiri tersimpan di database dan langsung tampil untuk semua pengguna dashboard ini.</small></div>`:'';
+  if(r.error){CCL=[];host.innerHTML=ed?`<div class="box full"><p class="er">Fitur grafik kustom belum aktif di database (${esc(r.error.message)}). Jalankan file <b>supabase_chart_builder.sql</b> di Supabase SQL Editor.</p></div>`:'';return}
+  CCL=r.data||[];
+  if(!CCL.length){host.innerHTML=bar+(pg==='dcustom'?`<div class="box full"><p>Belum ada grafik di halaman ini.${ed?' Klik <b>+ Tambah Grafik</b> untuk membuat grafik pertama.':''}</p></div>`:'');if(!ed&&pg!=='dcustom')host.remove();return}
+  host.innerHTML=bar+CCL.map((x,i)=>{const c=x.config||{};return`<div class="box${c.w==='full'?' full':''}"><div class="ch"><h3>${esc(x.title)}</h3>${ed?`<div class="ca"><button class="btn o" title="Naik" onclick="CCMV(${i},-1)">↑</button><button class="btn o" title="Turun" onclick="CCMV(${i},1)">↓</button><button class="btn o" onclick="CCOPEN('${esc(x.id)}')">Edit</button><button class="btn d" onclick="CCDEL('${esc(x.id)}')">Hapus</button></div>`:''}</div><div id="ccb${i}"><small>Memuat…</small></div></div>`}).join('');
+  CCL.forEach(async(x,i)=>{let h;try{h=CCR(x.config||{},await CCD(x.config||{}))}catch(e){h=`<p class="er">Gagal memuat: ${esc(e.message)}</p>`}const el=$('#ccb'+i);if(el&&seq===CCQS)el.innerHTML=h});
+}
+async function CCMV(i,d){const a=CCL.slice(),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];const r=await Promise.all(a.map((x,k)=>sb.from('custom_charts').update({sort:k}).eq('id',x.id)));const e=r.find(z=>z.error);if(e)alert('Gagal mengubah urutan: '+e.error.message);CCQ()}
+async function CCDEL(id){if(!confirm('Hapus grafik ini?'))return;const r=await sb.from('custom_charts').delete().eq('id',id);if(r.error)return alert('Gagal menghapus: '+r.error.message);CCQ()}
+async function CCMETA(){if(CCM)return CCM;const r=await sb.rpc('chart_meta');if(r.error||!r.data)throw new Error(r.error?r.error.message:'chart_meta kosong');return CCM=r.data}
+function CCDEF(){const e=CCE.c,m=CCM[e.t]||{};if(e.type!=='kpi'&&!e.x)e.x=m.date?'date:month':(m.dims||[])[0]||'';if(CCSUM(e.agg)&&!(m.nums||[]).includes(e.val))e.val=(m.nums||[])[0]||'';if(e.agg==='passrate'&&!m.res)e.agg='count'}
+async function CCOPEN(id){
+  let m;try{m=await CCMETA()}catch(e){return alert('Chart Builder belum aktif di database. Jalankan file supabase_chart_builder.sql di Supabase SQL Editor terlebih dulu.\n\n'+e.message)}
+  const ex=id&&CCL.find(r=>String(r.id)===String(id)),t0=Object.keys(CCT).find(k=>m[k]);
+  if(!t0)return alert('Belum ada tabel data yang tersedia untuk grafik.');
+  CCE=ex?{id:ex.id,page:ex.page,title:ex.title,c:JSON.parse(JSON.stringify(ex.config||{}))}:{id:null,page:view,title:'',c:{t:t0,x:'',s:'',agg:'count',val:'',type:'bar',f:[],rng:'dash',w:'half',top:15,sort:'val'}};
+  if(!CCE.c.f)CCE.c.f=[];if(!m[CCE.c.t])CCE.c.t=t0;
+  if(!ex){const q=m[t0];CCE.c.agg=q.res?'passrate':'count'}
+  CCDEF();CCUI();CCPV();
+}
+function CCX(){const e=$('#ccm');if(e)e.remove();CCE=null}
+async function CCFV(t,c){const k=t+'.'+c;if(CCV[k])return;CCV[k]=[];const r=await sb.rpc('chart_values',{p_table:t,p_col:c});CCV[k]=r.error?[]:(r.data||[]);if(CCE&&CCE.c.t===t)CCUI()}
+function CCSET(k,v){const e=CCE,c=e.c;
+  if(k==='title'){e.title=v;return}if(k==='page'){e.page=v;return}
+  if(k==='top'){c.top=Math.max(0,+v||0);CCPV();return}
+  c[k]=v;
+  if(k==='t'){c.x='';c.s='';c.val='';c.f=[];c.agg='count';CCDEF();const q=CCM[v]||{};if(q.res)c.agg='passrate'}
+  if(k==='type'&&v==='kpi'){c.x='';c.s=''}
+  if(k==='type'&&v!=='kpi'&&!c.x)CCDEF();
+  if(k==='agg'){if(CCSUM(v))CCDEF();else c.val=''}
+  CCUI();CCPV();
+}
+function CCFA(){const c=CCE.c;if((c.f||[]).length>=4)return;(c.f=c.f||[]).push({c:'',v:''});CCUI()}
+function CCFS(i,k,v){const c=CCE.c,f=c.f[i];f[k]=v;if(k==='c'){f.v='';if(v)CCFV(c.t,v)}CCUI();CCPV()}
+function CCFD(i){CCE.c.f.splice(i,1);CCUI();CCPV()}
+function CCUI(){
+  const e=CCE;if(!e)return;const c=e.c,m=CCM[c.t]||{},O=(a,s)=>a.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(s)?' selected':''}>${esc(l)}</option>`).join(''),
+  dims=(m.dims||[]).map(d=>[d,CCLB(d)]),dt=m.date?Object.entries(CCDT):[],kp=c.type==='kpi',
+  ag=Object.entries(CCAG).filter(([k])=>k==='count'||(k==='passrate'?!!m.res:(m.nums||[]).length>0));
+  let box=$('#ccm');if(!box){document.body.insertAdjacentHTML('beforeend','<div class="ccm" id="ccm" onmousedown="if(event.target===this)CCX()"></div>');box=$('#ccm')}
+  const sc=box.firstElementChild?box.firstElementChild.scrollTop:0;
+  box.innerHTML=`<div><div class="bh"><h3 style="margin:0">${e.id?'Edit Grafik':'Tambah Grafik Baru'}</h3><button class="btn o" onclick="CCX()">✕ Tutup</button></div>
+<div class="g"><label>Judul grafik<input value="${esc(e.title)}" oninput="CCSET('title',this.value)" placeholder="mis. Quality Rate per Line"></label>
+<label>Tampil di halaman<select onchange="CCSET('page',this.value)">${O(Object.entries(CCN),e.page)}</select></label>
+<label>Sumber data<select onchange="CCSET('t',this.value)">${O(Object.entries(CCT).filter(([k])=>CCM[k]),c.t)}</select></label>
+<label>Jenis grafik<select onchange="CCSET('type',this.value)">${O(Object.entries(CCTY),c.type)}</select></label>
+<label>Sumbu X / kategori<select ${kp?'disabled':''} onchange="CCSET('x',this.value)">${kp?'<option>(tidak dipakai)</option>':O([['','— pilih —'],...dt,...dims],c.x)}</select></label>
+<label>Pecah per (warna seri)<select ${kp||c.type==='donut'?'disabled':''} onchange="CCSET('s',this.value)">${O([['','— tanpa —'],...dims],c.s)}</select></label>
+<label>Nilai yang dihitung<select onchange="CCSET('agg',this.value)">${O(ag,c.agg)}</select></label>
+${CCSUM(c.agg)?`<label>Kolom angka<select onchange="CCSET('val',this.value)">${O((m.nums||[]).map(n=>[n,CCLB(n)]),c.val)}</select></label>`:''}
+<label>Rentang tanggal<select onchange="CCSET('rng',this.value)">${O([['dash','Ikuti Date Range dashboard'],['all','Semua data']],c.rng)}</select></label>
+<label>Lebar kartu<select onchange="CCSET('w',this.value)">${O([['half','Setengah'],['full','Penuh']],c.w)}</select></label>
+<label>Urutan kategori<select onchange="CCSET('sort',this.value)">${O([['val','Nilai terbesar dulu'],['label','Nama A–Z']],c.sort)}</select></label>
+<label>Tampilkan maksimal (0 = semua)<input type="number" min="0" value="${+c.top||0}" onchange="CCSET('top',this.value)"></label></div>
+<div class="sh" style="margin-bottom:12px"><b style="font-size:12px">FILTER DATA</b> <small style="color:#64748b">(opsional, maks. 4)</small>
+${(c.f||[]).map((f,i)=>`<div class="ccf"><select onchange="CCFS(${i},'c',this.value)">${O([['','— kolom —'],...dims],f.c)}</select><select onchange="CCFS(${i},'v',this.value)" ${f.c?'':'disabled'}>${O([['','— nilai —'],...((CCV[c.t+'.'+f.c]||[]).map(x=>[x,x]))],f.v)}</select><button class="btn d" onclick="CCFD(${i})">✕</button></div>`).join('')}
+<div><button class="btn o" style="margin-top:6px" onclick="CCFA()">+ Tambah filter</button></div></div>
+<div class="box" style="margin-bottom:12px"><h3>Pratinjau</h3><div id="ccpv"></div></div>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn o" onclick="CCX()">Batal</button><button class="btn" onclick="CCSAVE()">Simpan Grafik</button></div></div>`;
+  box.firstElementChild.scrollTop=sc;
+  (c.f||[]).forEach(f=>{if(f.c)CCFV(c.t,f.c)});
+  CCPV();
+}
+async function CCPV(){
+  const h=$('#ccpv');if(!h||!CCE)return;const c=CCE.c,seq=++CCPS;
+  if(c.type!=='kpi'&&!c.x){h.innerHTML='<small>Pilih Sumbu X / kategori untuk melihat pratinjau.</small>';return}
+  if(CCSUM(c.agg)&&!c.val){h.innerHTML='<small>Pilih kolom angka.</small>';return}
+  h.innerHTML='<small>Memuat pratinjau…</small>';
+  try{const rows=await CCD(c);if(seq===CCPS&&$('#ccpv'))$('#ccpv').innerHTML=CCR(c,rows)}catch(e){if(seq===CCPS&&$('#ccpv'))$('#ccpv').innerHTML=`<p class="er">${esc(e.message)}</p>`}
+}
+async function CCSAVE(){
+  const e=CCE,c=e.c;if(!e.title.trim())return alert('Isi judul grafik dulu.');
+  if(c.type!=='kpi'&&!c.x)return alert('Pilih Sumbu X / kategori.');if(CCSUM(c.agg)&&!c.val)return alert('Pilih kolom angka.');
+  c.f=(c.f||[]).filter(f=>f.c&&f.v!=='');
+  const row={page:e.page,title:e.title.trim(),config:c};let r;
+  if(e.id)r=await sb.from('custom_charts').update(row).eq('id',e.id);
+  else{row.sort=CCL.reduce((a,x)=>Math.max(a,x.sort||0),0)+1;r=await sb.from('custom_charts').insert(row)}
+  if(r.error)return alert('Gagal menyimpan: '+r.error.message);
+  const pg=e.page;CCX();if(pg!==view){alert('Grafik tersimpan. Buka menu "'+CCN[pg]+'" untuk melihatnya.');return}CCQ();
+}
+function dcustom(){A(band('DASHBOARD KUSTOM','GRAFIK BUATAN SENDIRI'))}
 async function render(){try{await R0()}catch(e){console.error(e);A('<div class="box er">Terjadi kesalahan: '+esc(e.message)+'</div>')}}
 async function R0(){
   SC=/^[dl]i(bond|stock)$/.test(view)?'Internal':'Eksternal';const vv=view.replace(/^([dl])i/,'$1'),isD=/^d(mat|bond|stock|fgt|ocpt|kal)$/.test(vv),isL=/^l(mat|bond|stock|fgt|ocpt|tester|kal)$/.test(vv);if(isD||isL)K=vv.slice(1);
   $('#nav').innerHTML=`<img src="${LOGO}"><h1>LABORATORY<br>MANAGEMENT SYSTEM</h1>`+[NAVG[0],...(INT?NAVI:[]),...NAVG.slice(1)].filter(([g])=>ses||g!=='DATA').map(([g,i])=>`<p>${g}</p>`+i.map(([k,l,n])=>`<a class="${view===k?'on':''}" onclick="go('${k}')">${ic(n)}<span>${l}</span></a>`).join('')).join('')+`<p>AKUN</p>`+(ses?`<a onclick="sb.auth.signOut()">${ic('out')}<span>Logout</span></a>`:`<a class="${view==='login'?'on':''}" onclick="go('login')">${ic('lock')}<span>Login</span></a>`);
-  $('#top').innerHTML=`<h2>${isD?'':isL?'Data – '+MOD[K].n+(SC==='Internal'?' (Internal)':''):{input:'Input Data',master:'Master Data',login:'',dperf:''}[view]}</h2>${ses?AVH():''}`;
+  $('#top').innerHTML=`<h2>${isD?'':isL?'Data – '+MOD[K].n+(SC==='Internal'?' (Internal)':''):{input:'Input Data',master:'Master Data',login:'',dperf:'',dcustom:''}[view]}</h2>${ses?AVH():''}`;
   if(view==='dperf')return INT?dperf():A('<div class="box"><p>Menu internal hanya untuk akun yang diizinkan.</p></div>');
   if((SC==='Internal'||/^[dl]kal$/.test(vv))&&!INT)return A('<div class="box"><p>Menu internal hanya untuk akun yang diizinkan.</p></div>');
+  if(view==='dcustom')return dcustom();
   if(isD)return K==='kal'?dkal():K==='bond'||K==='stock'?dq():dqc();
   if(isL)return list();
   ({input,master,login})[view]();
@@ -382,7 +556,7 @@ g+=`<line x1="0" x2="${pw}" y1="${Y(95)}" y2="${Y(95)}" stroke="#64748b" stroke-
 a.forEach((r,i)=>{const v=r.pass*100/r.total,h=v*ph/100,w=Math.min(40,bw*.6),cx=i*bw+bw/2,col=v>=95?'#1d4ed8':v>=90?'#d97706':'#dc2626',lb=esc(r.l);
 g+=`<g onclick="dd('l','${encodeURIComponent(r.src.join('|'))}')" style="cursor:pointer"><title>${lb}: ${r.pass} dari ${r.total} pass (${v.toFixed(1)}%)</title><rect x="${cx-bw/2}" y="${T}" width="${bw}" height="${ph+B}" fill="transparent"/><rect x="${cx-w/2}" y="${Y(v)}" width="${w}" height="${Math.max(h,2)}" rx="3" fill="${col}"/><text x="${cx}" y="${Y(v)-6}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${v.toFixed(1)}%</text>${rot?`<text transform="translate(${cx+4} ${T+ph+14}) rotate(-40)" text-anchor="end" font-size="12" font-weight="600" fill="#0f172a">${lb}</text>`:`<text x="${cx}" y="${T+ph+16}" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">${lb}</text><text x="${cx}" y="${T+ph+31}" text-anchor="middle" font-size="10" fill="#64748b">n=${r.total}</text>`}</g>`});
 return`<div style="display:flex;align-items:stretch"><svg viewBox="0 0 ${L} ${H}" width="${L}" height="${H}" style="flex:none;display:block" aria-hidden="true">${ax}<line x1="${L-1}" x2="${L-1}" y1="${T}" y2="${T+ph}" stroke="#94a3b8"/></svg><div class="qsc" style="flex:1;min-width:0;overflow-x:${ov?'auto':'hidden'};padding-bottom:4px"><svg viewBox="0 0 ${Wt} ${H}" ${ov?`width="${Wt}" height="${H}"`:'width="100%"'} role="img" aria-label="Quality rate" style="display:block">${g}</svg></div></div>${ov?`<small class="qhnote" style="color:#1d4ed8;font-weight:600">↔ Geser grafik ke kanan/kiri untuk melihat semua ${n} ${xl==='Building'?'building':'line'}</small>`:''}<small class="qhnote">Sumbu X: ${xl||'Line No.'} · Sumbu Y: Quality Rate (%) = Pass ÷ Total test · garis putus-putus = 95% · biru ≥95% · oranye 90–95% · merah &lt;90% · klik batang untuk melihat data</small>`};
-const QBG=lines=>{const g={},st=K==='stock',f=(lines||[]).filter(r=>st?/^stock/i.test(r.l):!/^stock/i.test(r.l));
+const QBG=lines=>{const g={},st=K==='stock',f=(lines||[]).filter(r=>st?/^(sf\d|stock)/i.test(r.l):!/^(sf\d|stock)/i.test(r.l));
 LG2(f).forEach(r=>{const m=/^\s*([A-Za-z]+\d+)\s*-/.exec(r.l)||/^\s*(F\d+)/i.exec(r.l),k=m?m[1].toUpperCase():st?'Stockfitting':'Lainnya';(g[k]=g[k]||[]).push(r)});
 return{g,ks:Object.keys(g).sort((a,b)=>a==='Lainnya'?1:b==='Lainnya'?-1:a.localeCompare(b,undefined,{numeric:true}))}};
 const QBS=a=>{const t=a.reduce((n,r)=>n+r.total,0),ps=a.reduce((n,r)=>n+r.pass,0);return`<small class="qhnote" style="margin:0 0 8px;color:#334155">Rata-rata ${t?(ps*100/t).toFixed(1):0}% · ${t} pengujian · ${a.length} line</small>`};
@@ -390,10 +564,9 @@ const QBR=()=>{const a=QB.g[QB.sel]||[];return QBS(a)+QBV(a,QW(1))};
 const QNM=()=>K==='stock'?'Stockfitting':'Bonding';
 const QBL=lines=>{QB.lines=lines;const {g,ks}=QBG(lines),nm=QNM();QB.g=g;QB.ks=ks;const bx='<div class="box" id="qlb" style="grid-column:1/-1">';
 if(!ks.length)return`${bx}<h3>Quality Rate per Line – ${nm}</h3><small>Belum ada data</small></div>`;
-if(K==='stock'){const a=ks.flatMap(k=>g[k]);return`${bx}<h3>Quality Rate per Line – ${nm}</h3>${QBS(a)}${QBV(a,QW(1))}</div>`}
 if(!ks.includes(QB.sel))QB.sel=ks[0];
 return`${bx}<div class="bh"><h3 style="margin:0">Quality Rate per Line – ${nm}</h3><select class="bsel" onchange="QB.sel=this.value;$('#qbl').innerHTML=QBR()">${ks.map(k=>`<option value="${k}"${k===QB.sel?' selected':''}>${k==='Lainnya'?'Lainnya':'Building '+k}</option>`).join('')}</select></div><div id="qbl">${QBR()}</div></div>`};
-const QBB=()=>{const {g,ks}=QB;if(K==='stock'||!ks.length)return'';
+const QBB=()=>{const {g,ks}=QB;if(!ks.length)return'';
 const bl=ks.map(k=>{const a=g[k];return{l:k==='Lainnya'?k:'Building '+k,pass:a.reduce((n,r)=>n+r.pass,0),total:a.reduce((n,r)=>n+r.total,0),src:a.flatMap(r=>r.src)}});
 return`<div class="box" id="qbb"><div class="bh"><h3 style="margin:0">Quality Rate per Building – ${QNM()}</h3></div>${QBS(bl)}${QBV(bl,QW(.5),'Building')}<small class="qhnote">Gedung bertambah otomatis dari awalan Line No. (contoh: F6-1A → Building F6).</small></div>`};
 const QBUP=()=>{if(!QB.lines)return;const a=$('#qlb'),b=$('#qbb');if(a)a.outerHTML=QBL(QB.lines);if(b)b.outerHTML=QBB()};
@@ -411,11 +584,14 @@ async function QD(){
   const R=await Promise.all(SCS().map(s=>sb.rpc('dash_qc',{t:MOD[K].t,d1:DS.d1,d2:DS.d2,p_line:DS.l,p_art:DS.a,p_model:DS.m,p_scope:s}).then(r=>({s,d:r.data||null}))));
   const by={},re={},li={},tp={},o={lines:[],articles:[],models:[]};let total=0,pass=0;
   const RA=await Promise.all(SCS().map(s=>sb.rpc('dash_qc_reasons',{t:MOD[K].t,d1:DS.d1,d2:DS.d2,p_line:DS.l,p_art:DS.a,p_model:DS.m,p_scope:s}))),RN=RA.every(r=>!r.error&&Array.isArray(r.data));
+  const RL=K==='stock'?await Promise.all(SCS().map(s=>sb.rpc('dash_qc_lines',{t:MOD[K].t,d1:DS.d1,d2:DS.d2,p_line:DS.l,p_art:DS.a,p_model:DS.m,p_scope:s}))):[],LN2=RL.length>0&&RL.every(r=>!r.error&&Array.isArray(r.data));
   R.forEach(({s,d})=>{d=d||{};by[s]={total:d.total||0,pass:d.pass||0};total+=d.total||0;pass+=d.pass||0;
     if(!RN)(d.reasons||[]).forEach(r=>{const k=r.reason+'|'+r.zone;(re[k]=re[k]||{reason:r.reason,zone:r.zone,n:0}).n+=r.n});
-    (d.lines||[]).forEach(r=>{const e=li[r.l]=li[r.l]||{l:r.l,total:0,pass:0};e.total+=r.total;e.pass+=r.pass});
+    (LN2?[]:d.lines||[]).forEach(r=>{const e=li[r.l]=li[r.l]||{l:r.l,total:0,pass:0};e.total+=r.total;e.pass+=r.pass});
     (d.tops||[]).forEach(r=>{const k=[r.article_no,r.model_name,r.po_no].join('|'),e=tp[k]=tp[k]||{article_no:r.article_no,model_name:r.model_name,po_no:r.po_no,n:0};e.n+=r.n});
     const q=d.opts||{};o.lines=uni(o.lines,q.lines);o.articles=uni(o.articles,q.articles);o.models=uni(o.models,q.models)});
+  if(LN2)RL.forEach(r=>r.data.forEach(x=>{const e=li[x.l]=li[x.l]||{l:x.l,total:0,pass:0};e.total+=+x.total||0;e.pass+=+x.pass||0}));
+  if(K==='stock')o.lines=uni(o.lines,LNS);
   if(RN)RA.forEach(r=>r.data.forEach(x=>{const k=x.reason+'|'+x.area;(re[k]=re[k]||{reason:x.reason,zone:x.area,n:0}).n+=Number(x.n)}));
   return{by,data:{total,pass,reasons:Object.values(re),lines:Object.values(li).sort((a,b)=>String(a.l).localeCompare(String(b.l),undefined,{numeric:true})),tops:Object.values(tp).sort((a,b)=>b.n-a.n).slice(0,8),opts:o}};
 }
@@ -984,13 +1160,13 @@ async function imp(el){if(RO())return;
   let rows=raw.map(r=>{const o={};for(const [h,v] of Object.entries(r)){const pc=K==='fgt'&&PRC.find(c=>c.toLowerCase()===h.trim().toLowerCase());if(pc){if(String(v).trim()!=='')(o.proc_results=o.proc_results||{})[pc]=String(v).trim();continue}const f=map[h.trim().toLowerCase()];if(!f||v==='')continue;let x;
     if(f[2]==='date')x=typeof v==='number'?iso(new Date(Math.round((v-25569)*864e5))):nd(v);
     else if(f[2]==='number')x=Number(String(v).replace(',','.'));
-    else{x=String(v).trim();if(f[2]==='select'){if(/^reject(ed)?$/i.test(x))x='Fail';if(/^release(d)?$/i.test(x))x='Pass';if(/^(on[ _-]?progress|in[ _-]?progress|ongoing)$/i.test(x))x='On Progress';if(K==='tester'&&f[0]==='gender'){if(/^(male|m|pria|laki.*)$/i.test(x))x='Man';if(/^(female|f|wanita|perempuan)$/i.test(x))x='Woman'}const q=f[3].find(z=>z.toLowerCase()===x.toLowerCase());if(q)x=q}}
+    else{x=String(v).trim();if(f[0]==='line_no')x=x.replace(/^stock[\s_-]*(\d+)$/i,'SF5-$1');if(f[2]==='select'){if(/^reject(ed)?$/i.test(x))x='Fail';if(/^release(d)?$/i.test(x))x='Pass';if(/^(on[ _-]?progress|in[ _-]?progress|ongoing)$/i.test(x))x='On Progress';if(K==='tester'&&f[0]==='gender'){if(/^(male|m|pria|laki.*)$/i.test(x))x='Man';if(/^(female|f|wanita|perempuan)$/i.test(x))x='Woman'}const q=f[3].find(z=>z.toLowerCase()===x.toLowerCase());if(q)x=q}}
     if(f[0]==='footshape_slipon_yes'||f[0]==='footshape_slipon_no')x=FSN[x.toLowerCase()]||x;if(f[0]==='size_no')x=x.replace(/^(\d+)\.(\d+)$/,'$1,$2');if(f[0]==='reject_zone'||f[0]==='reject_area'||f[0]==='reject_intervals')x=x.split(/[,;\/]/).map(s=>s.trim()).filter(Boolean).join(', ');if(x===''||Number.isNaN(x))continue;o[f[0]]=x}return o}).filter(o=>Object.keys(o).length);
   if(!rows.length){el.value='';return alert('Tidak ada baris yang cocok. Gunakan header dari Template Excel.')}
   if(K==='tester')rows.forEach(r=>jf(r));
   if(K==='mat')return impMat(el,rows,wb,bad);
 
-  if(/^(bond|stock)$/.test(K)){const bk=rows.length;rows=rows.filter(r=>!r.line_no||(K==='stock')===/^stock/i.test(r.line_no));if(rows.length<bk)alert((bk-rows.length)+' baris dilewati karena kode Line No. tidak sesuai modul ('+(K==='stock'?'Stockfitting hanya menerima line Stock-...':'Bonding tidak menerima line Stock-...')+').');if(!rows.length){el.value='';return}}
+  if(/^(bond|stock)$/.test(K)){const bk=rows.length;rows=rows.filter(r=>!r.line_no||(K==='stock')===/^(sf\d|stock)/i.test(r.line_no));if(rows.length<bk)alert((bk-rows.length)+' baris dilewati karena kode Line No. tidak sesuai modul ('+(K==='stock'?'Stockfitting hanya menerima line SF5-...':'Bonding tidak menerima line SF5-...')+').');if(!rows.length){el.value='';return}}
   if(/^(bond|stock)$/.test(K))rows.forEach(r=>r.scope=INT?(r.scope||SC):'Eksternal');
   const KC=[...new Set(rows.flatMap(r=>Object.keys(r)))].filter(k=>k!=='proc_results'),upd=[],ty=k=>(m.a.find(a=>a[0]===k)||[])[2],nk=r=>KC.map(k=>{const v=r[k];if(v==null||v==='')return'';const t=ty(k);return t==='number'?String(Number(v)):t==='date'?String(v).slice(0,10):t==='month'?String(v).slice(0,7):String(v).trim().toLowerCase().replace(/\s+/g,' ')}).join('|'),ex={};
   for(let a=0;;a+=1000){$('#cnt').textContent='Memeriksa data yang sudah ada... '+a;const {data,error}=await sb.from(m.t).select(KC.join(',')+(K==='fgt'?',id,proc_results':'')).order('id').range(a,a+999);if(error){el.value='';return alert('Gagal memeriksa data yang sudah ada: '+error.message)}data.forEach(r=>{const k=nk(r);(ex[k]=ex[k]||[]).push({id:r.id,has:!!r.proc_results&&Object.keys(r.proc_results).length>0})});if(data.length<1000)break}
